@@ -2,9 +2,9 @@
 
 Changes that a site owner would notice, newest first. Version numbers follow the theme. Each plugin has its own number, named in the entry.
 
-## 0.3.0 (not released yet)
+## 0.3.0
 
-This will be the first public release. It is a pilot for test sites only.
+The first public release. It is a pilot for test sites only. The [releases page](https://github.com/golihaghighi/cyberset-universal/releases) shows when it was published.
 
 ### Theme 0.3.0
 

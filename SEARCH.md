@@ -1,6 +1,6 @@
-# Search integration | Cyberset Universal 0.2.0
+# Search integration
 
-This release targets WordPress core, Rank Math SEO Free, or Yoast SEO Free. Choose one SEO plugin for a given installation. The public source package is a pilot. It does not certify third-party compatibility until the included checks and the site's staging checks have passed.
+The theme targets WordPress core, Rank Math SEO Free, or Yoast SEO Free. Choose one SEO plugin for a given installation. The public source package is a pilot. It does not certify third-party compatibility until the included checks and the site's staging checks have passed.
 
 ## Responsibilities
 
@@ -42,7 +42,7 @@ Use examples/answer-fragment.html as an offline example of the HTML structure. P
 - Answer the visitor's actual question in a visible paragraph. Include conditions, limits and units where they matter. Avoid artificial word counts, repeated questions and hidden content for crawlers.
 - Choose an ordered list for a sequence or a table with a caption and header cells for comparable facts. Give each linked section a unique stable ID. Optional classes include cs-answer, cs-toc, cs-table, cs-question and cs-sources. Use either the inline contents navigation or a table-of-contents plugin on a page.
 - Name the company, geographic service area and services accurately. Keep branch addresses and phone numbers consistent. Link claims to relevant sources and include original examples or measurements. Use expert review where the subject calls for it.
-- Generate contextual links in the content workflow. Do not insert fixed numbers of unrelated links in the theme, duplicate them in navigation or rewrite old anchors on update. For Cyberset production work, separately verify three contextual outgoing internal links, three distinct incoming internal pages and one or two relevant authoritative external links under the existing editorial policy. Jump links within a page do not count.
+- Generate contextual links in the content workflow. Do not insert fixed numbers of unrelated links in the theme, duplicate them in navigation or rewrite old anchors on update. Set your own editorial rule for internal and external links and check it separately. Jump links within a page do not count as internal links.
 - Use only structured data that accurately describes the visible content and the actual business. Coordinate one owner for each entity. Never fabricate reviews, ratings, medical credentials or locations. There is no special AI schema requirement. A visible Q&A section does not guarantee a featured snippet, AI citation or FAQ search feature.
 - Check normal Googlebot accessibility, indexability and snippet restrictions on intended public pages. If the owner wants visibility in ChatGPT search, review OAI-SearchBot access separately from the GPTBot training preference, including CDN rules. This theme does not edit robots.txt, inject llms.txt, change preview limits or override intentional noindex directives.
 

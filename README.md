@@ -20,7 +20,7 @@
 Cyberset Universal is a small parent theme for WordPress sites written in the Classic Editor. It is plain PHP and CSS, with no page builder. A separate plugin brings theme updates from this repository, and an optional plugin adds editorial panels to the WordPress dashboard.
 
 > [!WARNING]
-> This is a development pilot. There is no release yet, and updating a real site has not been tested. Use it on a disposable test site only.
+> This is a development pilot. Updating a real site has not been tested. Use it on a disposable test site only.
 
 ## Status
 
@@ -50,9 +50,8 @@ These checks run on every pull request and on `main`:
 
 ### What comes next
 
-1. Publish the first release, 0.3.0.
-2. Rehearse an update and a recovery on test sites.
-3. Build the visible parts: brand settings, header with a menu, mobile bar, footer and page templates.
+1. Rehearse an update and a recovery on test sites, starting from the first release, 0.3.0.
+2. Build the visible parts: brand settings, header with a menu, mobile bar, footer and page templates.
 
 Finished work is listed in the [changelog](CHANGELOG.md).
 
@@ -67,7 +66,7 @@ Finished work is listed in the [changelog](CHANGELOG.md).
 
 ## Try it on a test site
 
-Until the first release appears on the [releases page](https://github.com/golihaghighi/cyberset-universal/releases), build the packages yourself. You need Python 3.10 or newer.
+Download the ZIP files from the [releases page](https://github.com/golihaghighi/cyberset-universal/releases). If the version you want is not there, build the packages yourself with Python 3.10 or newer; they are written to `dist/`.
 
 ```sh
 git clone https://github.com/golihaghighi/cyberset-universal.git
@@ -75,7 +74,7 @@ cd cyberset-universal
 python3 tools/build.py golihaghighi/cyberset-universal
 ```
 
-Then install the files from `dist/`:
+Then install the files:
 
 | File | Where to install it |
 | --- | --- |
@@ -97,7 +96,7 @@ flowchart TD
     D --> E[Updater verifies and installs the theme]
 ```
 
-This is the intended path. The steps after the checks have not been run yet.
+This is the intended path. An update from one release to the next has not been rehearsed yet.
 
 - The updater compares each download with the SHA-256 checksum in the release. A file that does not match is refused.
 - The checksum catches a damaged or wrong file. It does not protect against someone who controls this repository.
