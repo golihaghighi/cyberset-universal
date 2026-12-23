@@ -1,6 +1,6 @@
 # Cyberset Dashboard 0.1.0
 
-Install the plugin ZIP from Plugins > Add New Plugin > Upload Plugin on staging. Activate it and visit Dashboard > Home. The six native widgets work independently of the active theme and theme updater. Use Screen Options to show or hide them. Drag the panels into your preferred order. WordPress 6.2+ and PHP 8.2+ are the minimums selected for this plugin. Use a maintained release of both.
+Install the plugin ZIP from Plugins > Add New Plugin > Upload Plugin on staging. Activate it and visit Dashboard > Home. The six native widgets work independently of the active theme and theme updater. Use Screen Options to show or hide them. Drag the panels into your preferred order. WordPress 7.0+ and PHP 8.2+ are the minimums selected for this plugin. Use a maintained release of both.
 
 The dashboard uses Persian labels for a Persian user locale and American English otherwise. Date, time and layout direction follow WordPress. Labels use built-in translations. The plugin does not add a public widget, tracking code, database tables, network requests to analytics providers, publishing actions, or a new cron task. Links open when clicked. Other plugins or core can still run their own hooks.
 

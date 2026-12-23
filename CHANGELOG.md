@@ -27,5 +27,5 @@ This will be the first public release. It is a pilot for test sites only.
 
 ### Requirements
 
-- Theme and updater: WordPress 6.1 and PHP 8.2 or newer. Dashboard: WordPress 6.2 and PHP 8.2 or newer.
-- The automated checks run on the current WordPress only. The lowest versions are not tested yet.
+- WordPress 7.0 and PHP 8.2 or newer, for the theme and both plugins. Development copies named WordPress 6.1 and 6.2, which were never tested.
+- The automated checks run on these lowest versions and on the current WordPress.

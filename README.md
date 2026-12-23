@@ -40,20 +40,19 @@ These checks run on every pull request and on `main`:
 - ✅ Updater logic, with simulated WordPress calls
 - ✅ The HTML of a sample page and post on a fresh install of the current WordPress, in three setups: WordPress alone, Yoast SEO and Rank Math
 - ✅ Which dashboard panels each user role can see
+- ✅ The same checks on the lowest supported versions, WordPress 7.0 with PHP 8.2, without an SEO plugin
 
 ### Not tested yet
 
 - ⬜ A real update on a live WordPress install, by hand or automatic
 - ⬜ Going back to an earlier version
-- ⬜ The lowest WordPress and PHP versions named in the file headers
 - ⬜ Real browsers and phones, and the Persian dashboard on screen
 
 ### What comes next
 
-1. Test the lowest supported WordPress and PHP versions.
-2. Publish the first release, 0.3.0.
-3. Rehearse an update and a recovery on test sites.
-4. Build the visible parts: brand settings, header with a menu, mobile bar, footer and page templates.
+1. Publish the first release, 0.3.0.
+2. Rehearse an update and a recovery on test sites.
+3. Build the visible parts: brand settings, header with a menu, mobile bar, footer and page templates.
 
 Finished work is listed in the [changelog](CHANGELOG.md).
 
@@ -61,9 +60,9 @@ Finished work is listed in the [changelog](CHANGELOG.md).
 
 | Folder | What it is | Declared minimum |
 | --- | --- | --- |
-| [`theme/`](theme) | The parent theme. Renders Classic Editor content, supports right-to-left text, and leaves SEO metadata to WordPress or your SEO plugin | WordPress 6.1, PHP 8.2 |
-| [`updater/`](updater) | Plugin that finds new theme versions here and checks each download before it is installed | WordPress 6.1, PHP 8.2 |
-| [`dashboard/`](dashboard) | Optional plugin with six panels for editors and administrators, in English and Persian. Works with any theme | WordPress 6.2, PHP 8.2 |
+| [`theme/`](theme) | The parent theme. Renders Classic Editor content, supports right-to-left text, and leaves SEO metadata to WordPress or your SEO plugin | WordPress 7.0, PHP 8.2 |
+| [`updater/`](updater) | Plugin that finds new theme versions here and checks each download before it is installed | WordPress 7.0, PHP 8.2 |
+| [`dashboard/`](dashboard) | Optional plugin with six panels for editors and administrators, in English and Persian. Works with any theme | WordPress 7.0, PHP 8.2 |
 | [`tools/`](tools), [`tests/`](tests) | The package builder and the automated checks | Python 3.10, PHP 8.2 |
 
 ## Try it on a test site

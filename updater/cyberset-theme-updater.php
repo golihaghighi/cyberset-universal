@@ -4,7 +4,7 @@
  * Description: Connects Cyberset Universal to the approved GitHub repository. Manage automatic updates on the parent theme.
  * Version: 0.1.0
  * Requires PHP: 8.2
- * Requires at least: 6.1
+ * Requires at least: 7.0
  * Update URI: false
  * License: GPL-2.0-or-later
  */
