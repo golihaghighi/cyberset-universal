@@ -1,0 +1,47 @@
+<section class="cs-answer" aria-labelledby="color-answer">
+  <h2 id="color-answer">How much contrast does website text need?</h2>
+  <p>For most body text, aim for a contrast ratio of at least 4.5:1 against its background. Large text can meet WCAG Level AA at 3:1. Check the actual colors wherever the text appears.</p>
+</section>
+<nav class="cs-toc" aria-label="On this page">
+  <ul>
+    <li><a href="#contrast-examples">Compare two color combinations</a></li>
+    <li><a href="#contrast-steps">Check a button</a></li>
+    <li><a href="#contrast-questions">Common questions</a></li>
+    <li><a href="#contrast-sources">Sources</a></li>
+  </ul>
+</nav>
+<section aria-labelledby="contrast-examples">
+  <h2 id="contrast-examples">How do two button colors compare?</h2>
+  <div class="cs-table" role="region" aria-label="Contrast examples" tabindex="0">
+    <table>
+      <caption>Normal white text on two solid backgrounds</caption>
+      <thead><tr><th scope="col">Background</th><th scope="col">Contrast</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Black (#000000)</th><td>21:1</td><td>Pass</td></tr>
+        <tr><th scope="row">Light gray (#CCCCCC)</th><td>1.61:1</td><td>Fail</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section aria-labelledby="contrast-steps">
+  <h2 id="contrast-steps">How can I check a button?</h2>
+  <ol>
+    <li>Inspect the final label and background colors in the browser.</li>
+    <li>Measure their ratio with a contrast checker.</li>
+    <li>Repeat the check while the button is hovered, focused and pressed.</li>
+  </ol>
+</section>
+<section aria-labelledby="contrast-questions">
+  <h2 id="contrast-questions">Common questions</h2>
+  <h3 class="cs-question">Does bold text always qualify as large text?</h3>
+  <p>No. For Latin text, the large-text threshold is 14 points for bold text or 18 points for regular text.</p>
+  <h3 class="cs-question">Is a passing color pair enough?</h3>
+  <p>No. The control must also be identifiable and usable with a keyboard. Test focus visibility and any icons needed to understand the action.</p>
+</section>
+<section class="cs-sources" aria-labelledby="contrast-sources">
+  <h2 id="contrast-sources">Sources</h2>
+  <ul>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C guidance on text contrast</a></li>
+    <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">W3C guidance on non-text contrast</a></li>
+  </ul>
+</section>

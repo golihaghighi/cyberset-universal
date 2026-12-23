@@ -1,0 +1,86 @@
+name: Theme checks and draft release
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+        with:
+          persist-credentials: false
+      - name: Check PHP syntax
+        run: |
+          set -euo pipefail
+          php --version
+          find theme updater dashboard tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Build and verify packages
+        run: |
+          set -euo pipefail
+          python3 tools/build.py "$GITHUB_REPOSITORY"
+          unzip -q dist/cyberset-theme-updater.zip -d "$RUNNER_TEMP"
+          php tests/updater.php "$RUNNER_TEMP/cyberset-theme-updater/cyberset-theme-updater.php"
+  search:
+    name: WordPress HTML (${{ matrix.provider }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [core, wordpress-seo, seo-by-rank-math]
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+          MYSQL_DATABASE: cs_test
+          MYSQL_USER: cs_smoke
+          MYSQL_PASSWORD: disposable-local-ci-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          persist-credentials: false
+      - name: Package parent theme
+        run: python3 tools/build.py "$GITHUB_REPOSITORY"
+      - name: Install fresh WordPress and inspect page and post HTML
+        env:
+          PROVIDER: ${{ matrix.provider }}
+          MYSQL_PASSWORD: disposable-local-ci-only
+        run: bash tests/wordpress-smoke.sh
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [checks, search]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a reviewed main commit and matching version
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor HEAD origin/main
+          python3 tools/build.py "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME"
+      - name: Create a draft with all four assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "Cyberset Universal $GITHUB_REF_NAME" \
+            --notes "Review the changelog and test the attached ZIP on staging before publishing." \
+            dist/cyberset-universal.zip dist/cyberset-theme-updater.zip dist/cyberset-dashboard.zip dist/update.json

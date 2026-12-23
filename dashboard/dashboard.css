@@ -1,0 +1,50 @@
+.csd-box {
+  --csd-ink: #152943;
+  --csd-link: #1c39dd;
+  color: var(--csd-ink);
+  line-height: 1.65;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.csd-box .csd-heading {
+  margin: 16px 0 3px;
+  font-size: 14px;
+  border-inline-start: 4px solid #00a693;
+  padding-inline-start: 9px;
+}
+.csd-box .csd-note { color: #475569; font-size: 13px; margin: 8px 0 12px; }
+.csd-box .csd-row {
+  display: grid;
+  padding-block: 10px;
+  gap: 3px;
+  border-block-end: 1px solid #dfe5ed;
+}
+.csd-box .csd-row > span { font-size: 13px; color: #475569; }
+.csd-box .csd-badge {
+  background: #ffebf5;
+  color: #851348;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.csd-box a { color: var(--csd-link); text-decoration: underline; text-underline-offset: 3px; }
+.csd-box a:focus-visible { outline: 2px solid #321279; outline-offset: 2px; }
+.csd-box .csd-actions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(126px,100%),1fr)); gap: 8px; }
+.csd-box .csd-link {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  margin-block-start: 6px;
+  margin-inline-end: 4px;
+  border: 1px solid #8997ae;
+  background: #f5f8ff;
+  border-radius: 7px;
+  text-decoration: none;
+  text-align: center;
+}
+.csd-box .csd-link:hover { text-decoration: underline; background: #e7efff; }
+.csd-box .csd-actions .csd-link { margin: 0; }
+.csd-box .csd-actions .csd-link:first-child { color: white; background: #1c39dd; }
