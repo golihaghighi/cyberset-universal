@@ -28,8 +28,8 @@ _Last reviewed: 2026-12-23. The checks badge above is live._
 
 | Part | Version in source | State |
 | --- | --- | --- |
-| Theme | 0.3.0 | 🟡 Basic page, post and list output. No menu, footer or settings screen |
-| Updater plugin | 0.1.0 | 🟡 Passes simulated checks. Not yet tried on a real site |
+| Theme | 0.3.1 | 🟡 Basic page, post and list output. No menu, footer or settings screen |
+| Updater plugin | 0.1.0 | 🟡 Passes simulated checks and runs on one hosted test site. No real update tested yet |
 | Dashboard plugin | 0.1.0 | 🟡 Passes automated role checks. Not yet reviewed on screen |
 
 ### Checked automatically
@@ -50,7 +50,7 @@ These checks run on every pull request and on `main`:
 
 ### What comes next
 
-1. Rehearse an update and a recovery on test sites, starting from the first release, 0.3.0.
+1. Rehearse an update and a recovery on test sites, from the first release, 0.3.0, to 0.3.1.
 2. Build the visible parts: brand settings, header with a menu, mobile bar, footer and page templates.
 
 Finished work is listed in the [changelog](CHANGELOG.md).
