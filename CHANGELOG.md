@@ -2,6 +2,16 @@
 
 Changes that a site owner would notice, newest first. Version numbers follow the theme. Each plugin has its own number, named in the entry.
 
+## 0.3.1
+
+A small release that is also used to rehearse the first real update. Pages look the same as in 0.3.0.
+
+### Theme 0.3.1
+
+- The theme details in WordPress now name Cyberset as the author and show a short description. Version 0.3.0 showed "Anonymous".
+
+The two plugins have not changed. If you installed them with 0.3.0, keep them.
+
 ## 0.3.0
 
 The first public release. It is a pilot for test sites only. The [releases page](https://github.com/golihaghighi/cyberset-universal/releases) shows when it was published.
