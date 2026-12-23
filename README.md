@@ -91,14 +91,11 @@ Keep site-specific changes in a child theme or a small plugin. An update replace
 ## How updates work
 
 ```mermaid
-flowchart LR
-    A[Pull request] --> B[Automated checks]
-    B --> C[Version tag]
-    C --> D[Draft release]
-    D --> E[Test on staging]
-    E --> F[Published release]
-    F --> G[Updater checks the file]
-    G --> H[Theme updated]
+flowchart TD
+    A[Change passes the checks] --> B[Version tag creates a draft release]
+    B --> C[Draft is tested on staging]
+    C --> D[Release is published]
+    D --> E[Updater verifies and installs the theme]
 ```
 
 This is the intended path. The steps after the checks have not been run yet.
