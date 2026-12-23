@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run only in the isolated GitHub job against its disposable MySQL service.
+# Optional: WP_VERSION with PHP_VERSION installs and requires those versions. DB_PREFIX separates a second run.
 set -euo pipefail
 test "${GITHUB_ACTIONS:-}" = true
 case "$PROVIDER" in core|wordpress-seo|seo-by-rank-math) ;; *) exit 2 ;; esac
@@ -10,9 +11,9 @@ BASE=http://127.0.0.1:8899
 curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o "$CLI"
 cd "$SITE"
 wp() { php "$CLI" "$@"; }
-wp core download
+wp core download ${WP_VERSION:+--version="$WP_VERSION"}
 wp core verify-checksums
-wp config create --dbname=cs_test --dbuser=cs_smoke --dbpass="$MYSQL_PASSWORD" --dbhost=127.0.0.1:3306
+wp config create --dbname=cs_test --dbuser=cs_smoke --dbpass="$MYSQL_PASSWORD" --dbhost=127.0.0.1:3306 --dbprefix="${DB_PREFIX:-wp_}"
 wp config set DISABLE_WP_CRON true --raw
 wp core install --url="$BASE" --title='Theme Smoke Test' --admin_user=local_editor --admin_password="$(openssl rand -hex 24)" --admin_email='qa@example.org' --skip-email
 wp theme install "$ROOT/dist/cyberset-universal.zip" --activate
@@ -26,6 +27,10 @@ fi
 wp rewrite structure '/%postname%/'
 wp option update blog_public 1
 wp core version
+if [ -n "${WP_VERSION:-}" ]; then
+  test "$(wp core version)" = "$WP_VERSION"
+  test "$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;')" = "$PHP_VERSION"
+fi
 wp plugin list --fields=name,status,version
 provider="$(wp eval 'echo csu_search_provider();')"
 case "$PROVIDER:$provider" in

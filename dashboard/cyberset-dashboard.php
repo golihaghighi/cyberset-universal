@@ -3,7 +3,7 @@
  * Plugin Name: Cyberset Dashboard
  * Description: Editorial queues, HTML checks, search visibility and update information on the site dashboard. English and Persian.
  * Version: 0.1.0
- * Requires at least: 6.2
+ * Requires at least: 7.0
  * Requires PHP: 8.2
  * Update URI: false
  * License: GPL-2.0-or-later

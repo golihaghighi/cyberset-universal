@@ -19,6 +19,8 @@ jobs:
           set -euo pipefail
           php --version
           find theme updater dashboard tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check that all parts declare the same minimum versions
+        run: python3 tests/minimums.py
       - name: Build and verify packages
         run: |
           set -euo pipefail
@@ -59,6 +61,36 @@ jobs:
           PROVIDER: ${{ matrix.provider }}
           MYSQL_PASSWORD: disposable-local-ci-only
         run: bash tests/wordpress-smoke.sh
+      # The next steps repeat the checks on the declared minimum versions. They run inside the
+      # core job because its name is a required check on main, so a failure here blocks a merge.
+      - name: Read the declared minimum versions
+        if: matrix.provider == 'core'
+        id: minimum
+        run: |
+          set -euo pipefail
+          python3 tests/minimums.py | tee -a "$GITHUB_OUTPUT"
+      - name: Switch to the minimum PHP
+        if: matrix.provider == 'core'
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: ${{ steps.minimum.outputs.php }}
+          extensions: mysqli
+          coverage: none
+      - name: Repeat all checks on the minimum WordPress and PHP
+        if: matrix.provider == 'core'
+        env:
+          PROVIDER: core
+          WP_VERSION: ${{ steps.minimum.outputs.wp }}
+          PHP_VERSION: ${{ steps.minimum.outputs.php }}
+          DB_PREFIX: min_
+          MYSQL_PASSWORD: disposable-local-ci-only
+        run: |
+          set -euo pipefail
+          php --version
+          find theme updater dashboard tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          unzip -q dist/cyberset-theme-updater.zip -d "$RUNNER_TEMP/minimum"
+          php tests/updater.php "$RUNNER_TEMP/minimum/cyberset-theme-updater/cyberset-theme-updater.php"
+          bash tests/wordpress-smoke.sh
   draft:
     if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: [checks, search]

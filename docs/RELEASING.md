@@ -23,6 +23,8 @@ Get-FileHash .\dist\cyberset-universal.zip -Algorithm SHA256
 
 Leave `__CS_REPOSITORY__` as it is in the source files. The builder replaces it with the repository name in the packages. In a fork, pass your own `OWNER/REPO` with the same capital letters as on GitHub.
 
+The minimum WordPress and PHP versions are declared in the headers of `theme/style.css` and both plugin files. All three must match. GitHub Actions reads them there and repeats its checks on exactly those versions, so to change a minimum, change the three headers.
+
 Do not run `tests/wordpress-smoke.sh` or `tests/dashboard.php` on a real site. They are made for the disposable site in GitHub Actions.
 
 ## Make a release
